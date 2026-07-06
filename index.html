@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chasse aux QRcode</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-100 to-blue-300 p-4">
+  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+    
+    <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800">
+      Bienvenue dans la <span class="text-blue-500">Chasse aux Objectifs !</span>
+    </h1>
+
+    <input 
+      class="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-lg focus:outline-none focus:border-blue-500 transition duration-200" 
+      type="text" 
+      id="pseudo" 
+      placeholder="Entre ton pseudo"
+    >
+
+    <button 
+      class="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200" 
+      onclick="startGame()"
+    >
+      Commencer
+    </button>
+  </div>
+
+  <script>
+    function startGame() {
+      const pseudo = document.getElementById("pseudo").value.trim();
+      if (pseudo === "") {
+        alert("Entre ton pseudo !");
+        return;
+      }
+      localStorage.setItem("pseudo", pseudo);
+      window.location.href = "objectifs.html";
+    }
+  </script>
+</body>
+</html>

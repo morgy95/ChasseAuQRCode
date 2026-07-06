@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes Objectifs - Chasse aux Objectifs</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-green-100 to-green-300 p-4">
+
+  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+    <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800">
+      🎯 Bienvenue <span id="pseudo" class="text-green-600"></span> !
+    </h1>
+    <p class="text-center text-gray-700">Voici tes objectifs à accomplir :</p>
+
+    <ul class="w-full text-gray-700 text-lg space-y-3">
+      <li class="flex items-center gap-3">
+        <input type="checkbox" class="w-5 h-5 accent-green-500"> Trouver tous les Qr Code
+      </li>
+      <li class="flex items-center gap-3">
+        <input type="checkbox" class="w-5 h-5 accent-green-500"> Résoudre l'énigme
+      </li>
+      <li class="flex items-center gap-3">
+        <input type="checkbox" class="w-5 h-5 accent-green-500"> Terminer la chasse aux objectifs
+      </li>
+    </ul>
+
+    <div class="flex gap-4 mt-4">
+      <button 
+        class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold"
+        onclick="retourAccueil()"
+      >
+        ⬅ Accueil
+      </button>
+      <button 
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold"
+        onclick="continuerJeu()"
+      >
+        🚀 Continuer
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Afficher le pseudo stocké
+    const pseudo = localStorage.getItem("pseudo") || "Joueur";
+    document.getElementById("pseudo").textContent = pseudo;
+
+    function retourAccueil() {
+      window.location.href = "index.html"; // ta page d'accueil
+    }
+
+    function continuerJeu() {
+      alert("🚀 Prochaine étape bientôt disponible !");
+      // Ici tu peux rediriger vers la prochaine étape du jeu
+      // window.location.href = "prochaine_etape.html";
+    }
+  </script>
+
+</body>
+</html>
