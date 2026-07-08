@@ -34,3 +34,17 @@ for i, enigme in enumerate(enigmes, start=1):
         f.write(str(new_soup))
 
     print(f"[{i}/{len(enigmes)}] {output_file} créé avec succès.")
+
+
+with open("BDDA.json", encoding="utf-8") as f:
+    audios = json.load(f)
+
+with open("enigmeA0.html", encoding="utf-8") as f:
+    html = f.read()
+
+for i, audio in enumerate(audios, start=1):
+    html = html.replace(f"%musique{i}%", audio["musique"])
+    html = html.replace(f"%reponse{i}%", audio["reponse"])
+
+with open(os.path.join(output_dir, "enigmeA1.html"), "w", encoding="utf-8") as f:
+    f.write(html)
