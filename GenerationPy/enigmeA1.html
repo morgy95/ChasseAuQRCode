@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Énigme Musicale - Chasse aux Objectifs</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-100 to-purple-300 p-4">
+
+  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+    <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800">
+      Écoute et devine les 3 musiques :
+    </h1>
+
+    <ul class="w-full text-gray-700 text-lg">
+      <li id="music1" class="py-2 flex items-center justify-between">
+        🎵 1. <button onclick="playAudio('audio1')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
+        <span class="text-red-500">Pas encore trouvé</span>
+      </li>
+      <li id="music2" class="py-2 flex items-center justify-between">
+        🎵 2. <button onclick="playAudio('audio2')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
+        <span class="text-red-500">Pas encore trouvé</span>
+      </li>
+      <li id="music3" class="py-2 flex items-center justify-between">
+        🎵 3. <button onclick="playAudio('audio3')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
+        <span class="text-red-500">Pas encore trouvé</span>
+      </li>
+    </ul>
+
+    <input 
+      class="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-lg focus:outline-none focus:border-purple-500 transition duration-200" 
+      type="text" 
+      id="reponse" 
+      placeholder="Entre un titre ou artiste..."
+    >
+
+    <button 
+      class="w-full bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200" 
+      onclick="verifierMusique()"
+    >
+      Valider
+    </button>
+
+    <p id="message" class="text-center text-sm font-semibold"></p>
+  </div>
+
+  <audio id="audio1" src="musique/Tiakola - Mélo Décalé.mp3"></audio>
+  <audio id="audio2" src="musique/Tiakola - Pousse-toi.mp3"></audio>
+  <audio id="audio3" src="musique/GIMS & DYSTINCT - SPIDER.mp3"></audio>
+
+  <script>
+    const bonnesReponses = {
+      music1: ["Tiakola - Mélo Décalé"],
+      music2: ["Tiakola - Pousse-toi"],
+      music3: ["GIMS & DYSTINCT - SPIDER"]
+    };
+
+    let trouvees = { music1: false, music2: false, music3: false };
+
+    function playAudio(id) {
+      document.querySelectorAll("audio").forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+      document.getElementById(id).play();
+    }
+
+    function verifierMusique() {
+      const input = document.getElementById("reponse");
+      const reponse = input.value.trim().toLowerCase();
+      const message = document.getElementById("message");
+      let trouve = false;
+
+      for (let key in bonnesReponses) {
+        if (!trouvees[key] && bonnesReponses[key].some(rep => reponse.includes(rep))) {
+          trouvees[key] = true;
+          const li = document.getElementById(key);
+          li.querySelector("span").textContent = "✅ Trouvé !";
+          li.classList.add("text-green-600");
+          trouve = true;
+        }
+      }
+
+      if (trouve) {
+        message.textContent = "✅ Bien joué ! Continue...";
+        message.className = "text-green-600 text-center text-sm font-semibold";
+      } else {
+        message.textContent = "❌ Mauvaise réponse...";
+        message.className = "text-red-600 text-center text-sm font-semibold";
+      }
+
+      input.value = "";
+
+      if (Object.values(trouvees).every(v => v === true)) {
+        message.textContent = "🎉 Bravo ! Toutes les musiques trouvées !";
+        setTimeout(() => {
+          window.location.href = "objectifs.php";
+        }, 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
