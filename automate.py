@@ -1,9 +1,11 @@
 from bs4 import BeautifulSoup
 import json
 import os
+import qrcode
 
 json_file_path = "BDDE.json"
 output_dir = "GenerationPy"
+urls = []
 
 os.makedirs(output_dir, exist_ok=True)
 
@@ -30,6 +32,7 @@ for i, enigme in enumerate(enigmes, start=1):
             text_node.replace_with(new_text)
 
     output_file = os.path.join(output_dir, f"enigmeE{i}.html")
+    urls.append(f"enigmeE{i}.html")
     with open(output_file, "w", encoding="utf-8") as f:
         f.write(str(new_soup))
 
@@ -48,3 +51,14 @@ for i, audio in enumerate(audios, start=1):
 
 with open(os.path.join(output_dir, "enigmeA1.html"), "w", encoding="utf-8") as f:
     f.write(html)
+    
+    
+print("generation des QR codes ...")
+
+for i, url in enumerate(urls, start=1):
+    qr = qrcode.QRCode()
+    qr.add_data(url)
+    qr.make(fit=True)
+
+    img = qr.make_image(fill_color="black", back_color="white")
+    img.save(os.path.join(output_dir, f"GenerationPy/QRcode/QR_code_{i}.png"))
