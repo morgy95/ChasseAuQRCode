@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mes Objectifs - Chasse aux Objectifs</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
@@ -15,25 +16,36 @@
 
     <ul class="w-full text-gray-700 text-lg space-y-3">
       <li class="flex items-center gap-3">
-        <input type="checkbox" class="w-5 h-5 accent-green-500"> Trouver tous les Qr Code
+        <input type="checkbox" class="w-5 h-5 accent-green-500" id="obj1"> Trouver tous les Qr Code
       </li>
       <li class="flex items-center gap-3">
-        <input type="checkbox" class="w-5 h-5 accent-green-500"> Résoudre l'énigme
+        <input type="checkbox" class="w-5 h-5 accent-green-500" id="obj2"> Résoudre l'énigme
       </li>
       <li class="flex items-center gap-3">
-        <input type="checkbox" class="w-5 h-5 accent-green-500"> Terminer la chasse aux objectifs
+        <input type="checkbox" class="w-5 h-5 accent-green-500" id="obj3"> Terminer la chasse aux objectifs
       </li>
     </ul>
 
-    <div class="flex gap-4 mt-4">
+    <div class="w-full bg-gray-200 rounded-lg overflow-hidden h-4 mt-4">
+      <div id="progress" class="bg-green-500 h-full transition-all duration-500" style="width: 0%"></div>
+    </div>
+    <p id="progressText" class="text-sm text-gray-600 mt-2">Progression: 0/3</p>
+
+    <div class="flex gap-4 mt-4 w-full flex-wrap">
       <button 
-        class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold"
-        onclick="retourAccueil()"
+        class="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold text-sm"
+        onclick="afficherGuide()"
       >
-        ⬅ Accueil
+        📖 Guide
       </button>
       <button 
-        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold"
+        class="flex-1 bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-lg font-semibold text-sm"
+        onclick="logout()"
+      >
+        ⬅ Déconnexion
+      </button>
+      <button 
+        class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold text-sm"
         onclick="continuerJeu()"
       >
         🚀 Continuer
@@ -42,19 +54,93 @@
   </div>
 
   <script>
-    // Afficher le pseudo stocké
-    const pseudo = localStorage.getItem("pseudo") || "Joueur";
+    // Cookie utility functions
+    function setCookie(name, value, days = 30) {
+      const date = new Date();
+      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/";
+    }
+
+    function getCookie(name) {
+      const nameEQ = name + "=";
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.indexOf(nameEQ) === 0) {
+          return decodeURIComponent(cookie.substring(nameEQ.length));
+        }
+      }
+      return null;
+    }
+
+    function deleteCookie(name) {
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    }
+
+    // Check if user is authenticated
+    if (!getCookie("pseudo")) {
+      window.location.href = "index.html";
+    }
+
+    const pseudo = getCookie("pseudo") || "Joueur";
     document.getElementById("pseudo").textContent = pseudo;
 
-    function retourAccueil() {
-      window.location.href = "index.html"; // ta page d'accueil
+    // Load objectives from cookies
+    function loadObjectives() {
+      const obj1 = getCookie("obj1") === "true";
+      const obj2 = getCookie("obj2") === "true";
+      const obj3 = getCookie("obj3") === "true";
+
+      document.getElementById("obj1").checked = obj1;
+      document.getElementById("obj2").checked = obj2;
+      document.getElementById("obj3").checked = obj3;
+
+      updateProgress();
+    }
+
+    // Save objective state
+    function updateProgress() {
+      const obj1 = document.getElementById("obj1").checked;
+      const obj2 = document.getElementById("obj2").checked;
+      const obj3 = document.getElementById("obj3").checked;
+
+      setCookie("obj1", obj1, 30);
+      setCookie("obj2", obj2, 30);
+      setCookie("obj3", obj3, 30);
+
+      const completed = [obj1, obj2, obj3].filter(x => x).length;
+      const total = 3;
+      const percentage = (completed / total) * 100;
+
+      document.getElementById("progress").style.width = percentage + "%";
+      document.getElementById("progressText").textContent = `Progression: ${completed}/${total}`;
+    }
+
+    // Add event listeners to checkboxes
+    document.getElementById("obj1").addEventListener("change", updateProgress);
+    document.getElementById("obj2").addEventListener("change", updateProgress);
+    document.getElementById("obj3").addEventListener("change", updateProgress);
+
+    function logout() {
+      deleteCookie("pseudo");
+      deleteCookie("sessionId");
+      deleteCookie("progression");
+      deleteCookie("obj1");
+      deleteCookie("obj2");
+      deleteCookie("obj3");
+      window.location.href = "index.html";
     }
 
     function continuerJeu() {
-      alert("🚀 Prochaine étape bientôt disponible !");
-      // Ici tu peux rediriger vers la prochaine étape du jeu
-      // window.location.href = "prochaine_etape.html";
+      window.location.href = "scan-qr.html";
     }
+
+    function afficherGuide() {
+      window.location.href = "guide.html";
+    }
+
+    loadObjectives();
   </script>
 
 </body>

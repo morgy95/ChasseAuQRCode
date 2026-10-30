@@ -1,0 +1,40 @@
+html<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Énigme - Chasse aux Objectifs</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-100 to-purple-300 p-4">
+<div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+<h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800">
+      Résous cette énigme pour continuer :
+    </h1>
+<p class="text-lg text-center text-gray-700 italic">
+      "Je n'ai pas de corps, mais je peux te faire danser. Je dure 15 secondes ou 1 minute, et si je deviens 'tendance', tout le monde m'imite. Qui suis-je ?"
+    </p>
+<input class="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-lg focus:outline-none focus:border-purple-500 transition duration-200" id="reponse" placeholder="Ta réponse ici..." type="text"/>
+<button class="w-full bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200" onclick="verifierEnigme()">
+      Valider
+    </button>
+<p class="text-center text-sm font-semibold" id="message"></p>
+</div>
+<script>
+    function verifierEnigme() {
+      const reponse = document.getElementById("reponse").value.trim().toLowerCase();
+      const message = document.getElementById("message");
+
+      if (reponse === "Un TikTok" || reponse === "un tiktok") {
+        message.textContent = "✅ Bravo ! Bonne réponse.";
+        message.className = "text-green-600 text-center text-sm font-semibold";
+        setTimeout(() => {
+          window.location.href = "../scan-qr.html";
+        }, 1500);
+      } else {
+        message.textContent = "❌ Mauvaise réponse... Réessaie !";
+        message.className = "text-red-600 text-center text-sm font-semibold";
+      }
+    }
+  </script>
+</body>
+</html>

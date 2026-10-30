@@ -1,47 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Énigme Musicale - Chasse aux Objectifs</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
+
 <body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-100 to-purple-300 p-4">
 
-  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+  <div
+    class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
     <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800">
       Écoute et devine les 3 musiques :
     </h1>
 
     <ul class="w-full text-gray-700 text-lg">
       <li id="music1" class="py-2 flex items-center justify-between">
-        🎵 1. <button onclick="playAudio('audio1')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
-        <span class="text-red-500">Pas encore trouvé</span>
+        🎵 1. <button onclick="playAudio('audio1')"
+          class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
+        <span class="text-red-500 font-semibold">Pas encore trouvé</span>
       </li>
       <li id="music2" class="py-2 flex items-center justify-between">
-        🎵 2. <button onclick="playAudio('audio2')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
-        <span class="text-red-500">Pas encore trouvé</span>
+        🎵 2. <button onclick="playAudio('audio2')"
+          class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
+        <span class="text-red-500 font-semibold">Pas encore trouvé</span>
       </li>
       <li id="music3" class="py-2 flex items-center justify-between">
-        🎵 3. <button onclick="playAudio('audio3')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
-        <span class="text-red-500">Pas encore trouvé</span>
+        🎵 3. <button onclick="playAudio('audio3')"
+          class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded-lg text-sm">▶ Écouter</button>
+        <span class="text-red-500 font-semibold">Pas encore trouvé</span>
       </li>
     </ul>
 
-    <input 
-      class="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-lg focus:outline-none focus:border-purple-500 transition duration-200" 
-      type="text" 
-      id="reponse" 
-      placeholder="Entre un titre ou artiste..."
-    >
+    <input
+      class="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-lg focus:outline-none focus:border-purple-500 transition duration-200"
+      type="text" id="reponse" placeholder="Entre un titre ou artiste..."
+      onkeypress="if(event.key === 'Enter') verifierMusique()">
 
-    <button 
-      class="w-full bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200" 
-      onclick="verifierMusique()"
-    >
+    <button
+      class="w-full bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200"
+      onclick="verifierMusique()">
       Valider
     </button>
 
-    <p id="message" class="text-center text-sm font-semibold"></p>
+    <p id="message" class="text-center text-sm font-semibold h-5"></p>
   </div>
 
   <audio id="audio1" src="musique/Tiakola - Mélo Décalé.mp3"></audio>
@@ -49,10 +53,13 @@
   <audio id="audio3" src="musique/GIMS & DYSTINCT - SPIDER.mp3"></audio>
 
   <script>
+    // --- CONFIGURATION DES BONS RÉSULTATS ---
+    // Écris les réponses TOUTES EN MINUSCULES et SANS ACCENT.
+    // Tu peux mettre plusieurs mots-clés par musique pour aider le joueur.
     const bonnesReponses = {
-      music1: ["Tiakola - Mélo Décalé"],
-      music2: ["Tiakola - Pousse-toi"],
-      music3: ["GIMS & DYSTINCT - SPIDER"]
+      music1: ['Tiakola', 'Mélo Décalé'],
+      music2: ['Tiakola', 'Pousse-toi'],
+      music3: ['GIMS', 'DYSTINCT', 'SPIDER']
     };
 
     let trouvees = { music1: false, music2: false, music3: false };
@@ -62,25 +69,48 @@
         audio.pause();
         audio.currentTime = 0;
       });
-      document.getElementById(id).play();
+      document.getElementById(id).play().catch(err => console.log("Lecture bloquée par le navigateur tant qu'il n'y a pas d'interaction."));
+    }
+
+    // Fonction magique pour enlever les accents (ex: "é" devient "e")
+    function cleanString(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
     function verifierMusique() {
       const input = document.getElementById("reponse");
-      const reponse = input.value.trim().toLowerCase();
       const message = document.getElementById("message");
+
+      // On nettoie la réponse entrée par l'utilisateur
+      const reponseUtilisateur = cleanString(input.value);
+
+      if (reponseUtilisateur === "") return;
+
       let trouve = false;
 
       for (let key in bonnesReponses) {
-        if (!trouvees[key] && bonnesReponses[key].some(rep => reponse.includes(rep))) {
-          trouvees[key] = true;
-          const li = document.getElementById(key);
-          li.querySelector("span").textContent = "✅ Trouvé !";
-          li.classList.add("text-green-600");
-          trouve = true;
+        // Si la musique n'est pas encore trouvée
+        if (!trouvees[key]) {
+          // On vérifie si un des mots-clés configurés est présent dans la réponse de l'utilisateur
+          const aGagne = bonnesReponses[key].some(rep => {
+            const repNettoyee = cleanString(rep);
+            return reponseUtilisateur.includes(repNettoyee) || repNettoyee.includes(reponseUtilisateur);
+          });
+
+          if (aGagne) {
+            trouvees[key] = true;
+            const li = document.getElementById(key);
+            const span = li.querySelector("span");
+
+            span.textContent = "✅ Trouvé !";
+            span.className = "text-green-600 font-semibold";
+            trouve = true;
+            break; // On s'arrête dès qu'on a trouvé une correspondance
+          }
         }
       }
 
+      // Gestion des messages de retour
       if (trouve) {
         message.textContent = "✅ Bien joué ! Continue...";
         message.className = "text-green-600 text-center text-sm font-semibold";
@@ -89,16 +119,19 @@
         message.className = "text-red-600 text-center text-sm font-semibold";
       }
 
-      input.value = "";
+      input.value = ""; // Vide le champ
 
+      // Vérification de la victoire totale
       if (Object.values(trouvees).every(v => v === true)) {
-        message.textContent = "🎉 Bravo ! Toutes les musiques trouvées !";
+        message.textContent = "🎉 Bravo ! Toutes les musiques ont été trouvées !";
+        message.className = "text-green-600 text-center text-base font-bold animate-bounce";
         setTimeout(() => {
           window.location.href = "objectifs.php";
-        }, 1500);
+        }, 2000);
       }
     }
   </script>
 
 </body>
+
 </html>

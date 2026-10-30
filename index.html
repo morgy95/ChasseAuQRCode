@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chasse aux QRcode</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
@@ -28,13 +29,45 @@
   </div>
 
   <script>
+    // Utility functions for cookie management
+    function setCookie(name, value, days = 30) {
+      const date = new Date();
+      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/";
+    }
+
+    function getCookie(name) {
+      const nameEQ = name + "=";
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.indexOf(nameEQ) === 0) {
+          return decodeURIComponent(cookie.substring(nameEQ.length));
+        }
+      }
+      return null;
+    }
+
     function startGame() {
       const pseudo = document.getElementById("pseudo").value.trim();
       if (pseudo === "") {
         alert("Entre ton pseudo !");
         return;
       }
-      localStorage.setItem("pseudo", pseudo);
+      // Store in cookie instead of localStorage
+      setCookie("pseudo", pseudo, 30);
+      setCookie("sessionId", generateSessionId(), 30);
+      setCookie("progression", JSON.stringify([]), 30);
+      window.location.href = "objectifs.html";
+    }
+
+    function generateSessionId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    // Auto-redirect if already logged in
+    if (getCookie("pseudo")) {
       window.location.href = "objectifs.html";
     }
   </script>

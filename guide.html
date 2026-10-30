@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 Guide du Jeu - Chasse aux Objectifs</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-indigo-100 to-blue-300 p-4">
+
+  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-2xl p-6">
+    
+    <h1 class="text-3xl md:text-4xl font-bold text-center text-indigo-600">
+      📖 Comment jouer ?
+    </h1>
+
+    <!-- Step 1 -->
+    <div class="w-full bg-blue-50 border-l-4 border-blue-600 rounded p-4">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl">📱</div>
+        <div>
+          <h2 class="text-xl font-bold text-blue-700">Étape 1: Démarrer le scanner</h2>
+          <p class="text-gray-700 mt-2">
+            Clique sur le bouton "📷 Démarrer le scanner" pour activer la caméra de ton téléphone.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="w-full bg-purple-50 border-l-4 border-purple-600 rounded p-4">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl">🔍</div>
+        <div>
+          <h2 class="text-xl font-bold text-purple-700">Étape 2: Scanner un QR Code</h2>
+          <p class="text-gray-700 mt-2">
+            Pointe la caméra vers un QR code. Tiens le stable et attends quelques secondes jusqu'à ce qu'il soit détecté (tu entendras un "bip" !).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="w-full bg-green-50 border-l-4 border-green-600 rounded p-4">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl">🧩</div>
+        <div>
+          <h2 class="text-xl font-bold text-green-700">Étape 3: Résoudre l'énigme</h2>
+          <p class="text-gray-700 mt-2">
+            Tu seras redirigé vers une page avec une énigme à résoudre. Lis bien la question et donne ta meilleure réponse !
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="w-full bg-yellow-50 border-l-4 border-yellow-600 rounded p-4">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl">✅</div>
+        <div>
+          <h2 class="text-xl font-bold text-yellow-700">Étape 4: Retour au scanner</h2>
+          <p class="text-gray-700 mt-2">
+            Si ta réponse est correcte, tu retourneras automatiquement au scanner pour continuer la chasse. Si elle est fausse, réessaie !
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="w-full bg-orange-50 border-l-4 border-orange-600 rounded p-4">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl">🎉</div>
+        <div>
+          <h2 class="text-xl font-bold text-orange-700">Étape 5: Victoire !</h2>
+          <p class="text-gray-700 mt-2">
+            Résous toutes les énigmes et deviens le champion de la Chasse aux Objectifs !
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="w-full bg-gradient-to-r from-green-50 to-teal-50 border-l-4 border-green-600 rounded p-4">
+      <h2 class="text-xl font-bold text-green-700 mb-3">💡 Conseils utiles</h2>
+      <ul class="space-y-2 text-gray-700">
+        <li>✨ Assure-toi d'être en bonne lumière pour scanner les QR codes</li>
+        <li>✨ Pense bien avant de donner ta réponse, les énigmes peuvent être piégées !</li>
+        <li>✨ Si tu as du mal, demande un indice à tes camarades</li>
+        <li>✨ Le compteur en haut montre ta progression - tu peux réessayer les énigmes !</li>
+        <li>✨ N'oublie pas : tu dois scanner TOUS les QR codes et résoudre TOUTES les énigmes</li>
+      </ul>
+    </div>
+
+    <!-- Information -->
+    <div class="w-full bg-indigo-50 border-l-4 border-indigo-600 rounded p-4">
+      <h2 class="text-lg font-bold text-indigo-700 mb-2">ℹ️ Important</h2>
+      <p class="text-gray-700 text-sm">
+        Cette application utilise ta caméra pour scanner les codes QR. Assure-toi d'être sur <strong>http://localhost:5500</strong> pour que tout fonctionne correctement. Les données de ton jeu sont sauvegardées localement.
+      </p>
+    </div>
+
+    <!-- Button -->
+    <button 
+      class="w-full bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200"
+      onclick="commencer()"
+    >
+      🚀 Commencer le jeu !
+    </button>
+
+  </div>
+
+  <script>
+    function getCookie(name) {
+      const nameEQ = name + "=";
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.indexOf(nameEQ) === 0) {
+          return decodeURIComponent(cookie.substring(nameEQ.length));
+        }
+      }
+      return null;
+    }
+
+    if (!getCookie("pseudo")) {
+      window.location.href = "index.html";
+    }
+
+    function commencer() {
+      window.location.href = "scan-qr.html";
+    }
+  </script>
+
+</body>
+</html>

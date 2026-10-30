@@ -8,5 +8,55 @@
         "enigme" : "Je suis léger comme une plume, mais même le plus fort des hommes ne peut me tenir plus de quelques minutes. Qui suis-je ?",
         "reponse1" : "Le souffle",
         "reponse2" : "le souffle"
+    },
+    {
+        "enigme" : "Je peux faire perdre des milliers d'heures de farm en une seconde, je détruis des amitiés sur un serveur, et ma couleur préférée est le vert explosif. Qui suis-je ?",
+        "reponse1" : "Un Creeper",
+        "reponse2" : "un creeper"
+    },
+    {
+        "enigme" : "Je n'ai pas de corps, mais je peux te faire danser. Je dure 15 secondes ou 1 minute, et si je deviens 'tendance', tout le monde m'imite. Qui suis-je ?",
+        "reponse1" : "Un TikTok",
+        "reponse2" : "un tiktok"
+    },
+    {
+        "enigme" : "On me cherche partout quand on arrive dans un nouvel endroit, je n'ai pas de fils mais je connecte le monde entier, et mon code est souvent écrit derrière une box. Qui suis-je ?",
+        "reponse1" : "Le Wi-Fi",
+        "reponse2" : "le wifi"
+    },
+    {
+        "enigme" : "Je cours toute la journée dans une zone qui rétrécit. Si je croise un ennemi, je construis un mur en une fraction de seconde ou je glisse pour l'esquiver. Qui suis-je ?",
+        "reponse1" : "Un joueur de Fortnite",
+        "reponse2" : "un joueur de fortnite"
+    },
+    {
+        "enigme" : "Je disparais au bout de 24 heures sans laisser de trace sur ton profil, mais mes cercles rouges attirent tous tes abonnés. Qui suis-je ?",
+        "reponse1" : "Une story",
+        "reponse2" : "une story"
+    },
+    {
+        "enigme" : "Je suis un petit animal qui vit dans les arbres, je suis très rapide et j'adore les noisettes. Qui suis-je ?",
+        "reponse1" : "Un écureuil",
+        "reponse2" : "un écureuil"
+    },
+    {
+        "enigme" : "Je suis un objet que l'on utilise pour écrire, mais je ne suis pas un stylo. Je peux être en bois ou en plastique, et je laisse une trace sur le papier. Qui suis-je ?",
+        "reponse1" : "Un crayon",
+        "reponse2" : "un crayon"
+    },
+    {
+        "enigme" : "Je suis un fruit tropical, j'ai une peau épaisse et rugueuse, et je suis souvent utilisé pour faire des cocktails. Qui suis-je ?",
+        "reponse1" : "Un ananas",
+        "reponse2" : "un ananas"
+    },
+    {
+        "enigme" : "je saute pourme deplacer et dans les dessin animé je suis Boxer",
+        "reponse1" : "Un kangourou",
+        "reponse2" : "un kangourou"
+    },
+    {
+        "enigme" : "je suis un animal toujour poursuivi par Gerry",
+        "reponse1" : "Une souris",
+        "reponse2" : "une souris"
     }
 ]

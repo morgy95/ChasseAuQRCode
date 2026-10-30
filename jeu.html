@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chasse aux Énigmes</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-100 to-purple-300 p-4">
+
+  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+    <div class="flex justify-between items-center w-full">
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
+        🧩 Énigme <span id="enigmeNumber" class="text-purple-600">1</span>/<span id="totalEnigmes">2</span>
+      </h1>
+      <button 
+        class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm font-semibold"
+        onclick="quitter()"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="w-full bg-purple-50 border-l-4 border-purple-600 rounded p-4">
+      <p id="enigmeText" class="text-gray-700 text-lg font-semibold"></p>
+    </div>
+
+    <div class="w-full space-y-3">
+      <input 
+        id="reponse" 
+        class="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-lg focus:outline-none focus:border-purple-500 transition duration-200" 
+        type="text" 
+        placeholder="Tape ta réponse..."
+        onkeyup="handleKeyPress(event)"
+      >
+      <button 
+        class="w-full bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200"
+        onclick="verifierReponse()"
+      >
+        ✓ Vérifier
+      </button>
+    </div>
+
+    <div id="feedback" class="text-center mt-4 text-lg font-semibold hidden"></div>
+
+    <div class="w-full mt-6 pt-4 border-t border-gray-300">
+      <div class="flex gap-2 justify-between mb-2">
+        <span class="text-sm text-gray-600">Énigmes résolues:</span>
+        <span id="scoreText" class="text-sm font-bold text-purple-600">0/2</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-lg overflow-hidden h-3">
+        <div id="scoreBar" class="bg-purple-500 h-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cookie utility functions
+    function setCookie(name, value, days = 30) {
+      const date = new Date();
+      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/";
+    }
+
+    function getCookie(name) {
+      const nameEQ = name + "=";
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.indexOf(nameEQ) === 0) {
+          return decodeURIComponent(cookie.substring(nameEQ.length));
+        }
+      }
+      return null;
+    }
+
+    function deleteCookie(name) {
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    }
+
+    // Check authentication
+    if (!getCookie("pseudo")) {
+      window.location.href = "index.html";
+    }
+
+    // Enigmes data
+    const enigmes = [
+      {
+        enigme: "Je suis toujours devant toi, mais tu ne peux jamais m'atteindre. Qui suis-je ?",
+        reponses: ["L'avenir", "l'avenir"]
+      },
+      {
+        enigme: "Je suis léger comme une plume, mais même le plus fort des hommes ne peut me tenir plus de quelques minutes. Qui suis-je ?",
+        reponses: ["Le souffle", "le souffle"]
+      }
+    ];
+
+    let currentEnigmeIndex = 0;
+    let solvedEnigmes = [];
+
+    // Load solved enigmes from cookies
+    function loadProgress() {
+      const solved = getCookie("solvedEnigmes");
+      if (solved) {
+        solvedEnigmes = JSON.parse(solved);
+      }
+      updateScore();
+    }
+
+    function displayEnigme() {
+      const enigme = enigmes[currentEnigmeIndex];
+      document.getElementById("enigmeText").textContent = enigme.enigme;
+      document.getElementById("enigmeNumber").textContent = currentEnigmeIndex + 1;
+      document.getElementById("totalEnigmes").textContent = enigmes.length;
+      document.getElementById("reponse").value = "";
+      document.getElementById("feedback").classList.add("hidden");
+      document.getElementById("reponse").focus();
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === "Enter") {
+        verifierReponse();
+      }
+    }
+
+    function verifierReponse() {
+      const userReponse = document.getElementById("reponse").value.trim().toLowerCase();
+      const enigme = enigmes[currentEnigmeIndex];
+      const feedback = document.getElementById("feedback");
+
+      if (userReponse === "") {
+        feedback.textContent = "⚠️ Tu dois entrer une réponse !";
+        feedback.className = "text-center mt-4 text-lg font-semibold text-yellow-600";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      if (enigme.reponses.map(r => r.toLowerCase()).includes(userReponse)) {
+        if (!solvedEnigmes.includes(currentEnigmeIndex)) {
+          solvedEnigmes.push(currentEnigmeIndex);
+          setCookie("solvedEnigmes", JSON.stringify(solvedEnigmes), 30);
+        }
+        
+        feedback.textContent = "✅ Correct ! Bravo !";
+        feedback.className = "text-center mt-4 text-lg font-semibold text-green-600";
+        feedback.classList.remove("hidden");
+
+        updateScore();
+
+        setTimeout(() => {
+          if (currentEnigmeIndex < enigmes.length - 1) {
+            currentEnigmeIndex++;
+            displayEnigme();
+          } else {
+            feedback.textContent = "🎉 Félicitations ! Tu as résolu toutes les énigmes !";
+            feedback.className = "text-center mt-4 text-lg font-semibold text-green-600";
+            document.getElementById("reponse").disabled = true;
+            document.querySelector("button[onclick='verifierReponse()']").disabled = true;
+            
+            setTimeout(() => {
+              setCookie("obj2", "true", 30);
+              window.location.href = "objectifs.html";
+            }, 2000);
+          }
+        }, 1500);
+      } else {
+        feedback.textContent = "❌ Incorrect... Réessaye !";
+        feedback.className = "text-center mt-4 text-lg font-semibold text-red-600";
+        feedback.classList.remove("hidden");
+      }
+    }
+
+    function updateScore() {
+      const solved = solvedEnigmes.length;
+      const total = enigmes.length;
+      const percentage = (solved / total) * 100;
+
+      document.getElementById("scoreText").textContent = `${solved}/${total}`;
+      document.getElementById("scoreBar").style.width = percentage + "%";
+    }
+
+    function quitter() {
+      window.location.href = "objectifs.html";
+    }
+
+    // Initialize
+    loadProgress();
+    displayEnigme();
+  </script>
+
+</body>
+</html>

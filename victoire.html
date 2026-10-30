@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Victoire ! - Chasse aux Objectifs</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-gradient-to-br from-yellow-100 to-orange-300 p-4">
+
+  <div class="flex flex-col justify-center items-center gap-6 bg-white shadow-xl rounded-2xl border border-gray-300 w-full max-w-md p-6">
+    
+    <div class="text-center">
+      <p class="text-6xl mb-4">🎉</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-orange-500 mb-4">
+        Bravo !
+      </h1>
+      <p class="text-xl text-gray-700 font-semibold mb-2">
+        Tu as réussi la chasse aux objectifs !
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="w-full bg-gradient-to-r from-blue-50 to-purple-50 border-l-4 border-purple-600 rounded p-4 space-y-2">
+      <div class="flex justify-between">
+        <span class="text-gray-700 font-semibold">📊 QR Codes scannés:</span>
+        <span id="totalQRs" class="font-bold text-blue-600">0</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-gray-700 font-semibold">✅ Énigmes résolues:</span>
+        <span id="totalEnigmas" class="font-bold text-green-600">0/2</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-gray-700 font-semibold">👤 Joueur:</span>
+        <span id="playerName" class="font-bold text-purple-600">-</span>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="w-full bg-yellow-50 border-l-4 border-yellow-500 rounded p-4">
+      <p class="text-center text-gray-700 text-lg">
+        Tu as démontré ton ingéniosité et ta persévérance ! 🏆
+      </p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="w-full space-y-3">
+      <button 
+        class="w-full bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200"
+        onclick="recommencer()"
+      >
+        🔄 Recommencer le jeu
+      </button>
+      <button 
+        class="w-full bg-gray-400 hover:bg-gray-500 text-white px-4 py-3 rounded-lg font-semibold text-lg transition duration-200"
+        onclick="accueil()"
+      >
+        🏠 Retour à l'accueil
+      </button>
+    </div>
+
+    <!-- Share -->
+    <div class="w-full bg-green-50 border-l-4 border-green-500 rounded p-4">
+      <p class="text-center text-sm text-gray-600 mb-2">Partage ta victoire ! 🚀</p>
+      <button 
+        class="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition duration-200"
+        onclick="partager()"
+      >
+        📱 Copier le message de victoire
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // Cookie utility functions
+    function setCookie(name, value, days = 30) {
+      const date = new Date();
+      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/";
+    }
+
+    function getCookie(name) {
+      const nameEQ = name + "=";
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.indexOf(nameEQ) === 0) {
+          return decodeURIComponent(cookie.substring(nameEQ.length));
+        }
+      }
+      return null;
+    }
+
+    function deleteCookie(name) {
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    }
+
+    // Check authentication
+    if (!getCookie("pseudo")) {
+      window.location.href = "index.html";
+    }
+
+    // Display stats
+    function loadStats() {
+      document.getElementById("playerName").textContent = getCookie("pseudo") || "Joueur";
+      
+      const qrCounter = getCookie("qrCodeCounter") || "0";
+      document.getElementById("totalQRs").textContent = qrCounter;
+      
+      let solvedEnigmes = getCookie("solvedEnigmes");
+      let solved = 0;
+      if (solvedEnigmes) {
+        solved = JSON.parse(solvedEnigmes).length;
+      }
+      document.getElementById("totalEnigmas").textContent = `${solved}/2`;
+    }
+
+    function recommencer() {
+      // Reset game but keep player info
+      deleteCookie("qrCodeCounter");
+      deleteCookie("solvedEnigmes");
+      window.location.href = "scan-qr.html";
+    }
+
+    function accueil() {
+      window.location.href = "objectifs.html";
+    }
+
+    function partager() {
+      const pseudo = getCookie("pseudo") || "Un joueur";
+      const qrs = getCookie("qrCodeCounter") || "0";
+      const message = `🎉 J'ai réussi la Chasse aux Objectifs ! J'ai scanné ${qrs} QR codes et résolu toutes les énigmes ! #ChasseAuxObjectifs`;
+      
+      navigator.clipboard.writeText(message).then(() => {
+        alert("✅ Message copié !\n" + message);
+      }).catch(err => {
+        alert("Message de victoire :\n" + message);
+      });
+    }
+
+    // Initialize
+    loadStats();
+  </script>
+
+</body>
+</html>

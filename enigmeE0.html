@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Énigme - Chasse aux Objectifs</title>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
@@ -28,7 +29,7 @@
         message.textContent = "✅ Bravo ! Bonne réponse.";
         message.className = "text-green-600 text-center text-sm font-semibold";
         setTimeout(() => {
-          window.location.href = "objectifs.php";
+          window.location.href = "../scan-qr.html";
         }, 1500);
       } else {
         message.textContent = "❌ Mauvaise réponse... Réessaie !";
